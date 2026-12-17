@@ -34,10 +34,9 @@ jobs:
           set -euo pipefail
           sed -i 's/^  meta: 1\.18\.3$/  meta: 1.19.0/' ../../packages/ente_crypto_dart_adapter/pubspec.yaml
           grep -qx '  meta: 1.19.0' ../../packages/ente_crypto_dart_adapter/pubspec.yaml
-          sed -i 's/^  test: 1\.31\.1$/  test: 1.32.0/' ../photos/pubspec.yaml
-          grep -qx '  test: 1.32.0' ../photos/pubspec.yaml
-          flutter pub upgrade meta test
-          git -C ../.. diff -- pubspec.lock packages/ente_crypto_dart_adapter/pubspec.yaml apps/photos/pubspec.yaml
+          sed -i '/^  - apps\/photos/d; /^  - apps\/locker$/d' ../../pubspec.yaml
+          flutter pub upgrade meta
+          git -C ../.. diff -- pubspec.lock packages/ente_crypto_dart_adapter/pubspec.yaml pubspec.yaml
           flutter pub get --enforce-lockfile
       - name: Generate Rust bridge
         working-directory: src/rust
