@@ -16,11 +16,11 @@ jobs:
           submodules: recursive
           persist-credentials: false
           path: src
-      - name: Install Flutter 3.47.8
+      - name: Install Flutter 3.50.3
         run: |
           set -euo pipefail
-          git clone --depth 1 --branch 3.47.8 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = 737ba8f885dc774b53b442759999a312c9461e4e
+          git clone --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = 493b58a7f990b9f69491a0116208c713946ece77
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/flutter/bin/flutter" --version
           sed -i '/^untranslated-messages-file:/d' src/mobile/packages/strings/l10n.yaml
@@ -40,6 +40,7 @@ jobs:
           set -euo pipefail
           flutter config --enable-linux-desktop
           flutter build linux --release
+          readelf -d build/linux/arm64/release/bundle/lib/libflutter_linux_gtk.so | grep -F 'Shared library: [libfontconfig.so.1]'
           file build/linux/arm64/release/bundle/enteauth
           file build/linux/arm64/release/bundle/enteauth | grep -q 'ARM aarch64'
           tar -C build/linux/arm64/release -czf "$RUNNER_TEMP/ente-auth-v4.4.27-linux-arm64.tar.gz" bundle
